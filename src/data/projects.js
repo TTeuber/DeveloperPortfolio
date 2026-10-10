@@ -14,6 +14,10 @@ import pistompSimulator from '../assets/PistompHAL/PistompSimulator.png';
 import portfolioWebsite from '../assets/Portfolio/PortfolioWebsite.png';
 import stompLinkHardware from '../assets/StompLink/hardware.jpg';
 import stompLinkDemo from '../assets/StompLink/knob-demo.mp4';
+import airMidiEnclosure from '../assets/AirMidi/enclosure.jpg';
+import airMidiPcb from '../assets/AirMidi/pcb.jpg';
+import airMidiStatus from '../assets/AirMidi/webui-status.png';
+import airMidiPlay from '../assets/AirMidi/webui-play.png';
 
 // Single source of truth for the projects shown on the site.
 // `languages` and `areas` drive the filter bar; `tags` are the chips displayed on each card.
@@ -115,6 +119,26 @@ export const projects = [
       'A stereo guitar effects pedal, built into a Hothouse enclosure, that splits its firmware across two microcontrollers so the real-time work and the bursty work never compete: a Daisy Seed (STM32H750, Cortex-M7 at 480 MHz) runs overdrive, tremolo, and delay at 48 kHz in interrupt context, while an ESP32-S3 acts as USB host, WiFi gateway, and web server, and drives an SSD1306 OLED over I2C. The controls are the real thing: six knobs, three toggles, and two footswitches for bypass and tap tempo.',
       'One ASCII protocol travels over both USB CDC and WebSocket, so state stays in sync bidirectionally no matter where a change comes from: turn a knob and the OLED and every connected browser update, edit in the browser and the pedal follows, with parameter ownership arbitrated so web writes never fight the physical knobs. The audio callback never takes a lock. Parameters cross context boundaries as single-word volatile writes and get de-zippered per sample so changes are click-free.',
       'The web UI is a gzipped single page embedded in flash, with WiFi provisioning, mDNS, and simultaneous SoftAP + station mode (ESP-IDF v5.5, FreeRTOS). The shared protocol header is plain C that compiles as C99 or C++ and runs its unit tests on the host in CI on every commit. It also surfaced the kind of bugs you only meet on real hardware: USB VBUS sensing blocking enumeration, newlib-nano missing float formatting, and the CDC link silently dropping burst data, solved with retry logic.',
+    ],
+  },
+  {
+    id: 'airmidi',
+    title: 'AirMidi',
+    context: 'Wireless MIDI Interface · Custom PCB',
+    description:
+      'A battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi, on a PCB and 3D-printed enclosure I designed. The ESP32 firmware is C on ESP-IDF and FreeRTOS, speaks BLE MIDI, Network MIDI 2.0, RTP-MIDI, and USB MIDI, and only accepts signed over-the-air updates, rolling back if a new image fails its self-test. Over MIDI-CI it asks the synth plugged into it for its controls, and the web UI served from the box draws them.',
+    images: [airMidiEnclosure, airMidiPcb, airMidiStatus, airMidiPlay],
+    tags: ['C', 'ESP32', 'FreeRTOS', 'MIDI', 'PCB Design'],
+    languages: ['C'],
+    areas: ['Systems', 'Audio & DSP'],
+    links: {
+      code: 'https://github.com/TTeuber/AirMidi',
+    },
+    accent: 130,
+    details: [
+      'A battery-powered wireless MIDI interface that gives any TRS MIDI device Bluetooth and Wi-Fi. The hardware is my own design: a custom PCB carrying a XIAO ESP32-C6 (or S3), an optocoupled MIDI input, and a Li-ion cell feeding a buck-boost regulator, inside a 3D-printed enclosure. One button switches between Play mode (Wi-Fi off), Network mode, and a Setup access point, and everything else is configured from a web UI the box serves itself.',
+      'The firmware is C on ESP-IDF and FreeRTOS, built around a portable C11 core that never includes an ESP-IDF header, so all of it can be unit tested on a laptop. Around that core it covers most of the ways MIDI travels without a cable: BLE MIDI (8.4 ms median from the air to the TRS jack, nothing lost in the hardware tests), Network MIDI 2.0 with forward error correction that macOS connects to natively, RTP-MIDI with lost packets repaired from the recovery journal, USB MIDI on the S3, a BLE central mode that connects to wireless keyboards by itself, and ESP-NOW so two boxes can act as a wireless cable. Over MIDI-CI it asks the synth on its jacks for its controls, and the web UI draws faders, pickers, and toggles for them.',
+      'Updates can come from the browser, the latest GitHub release, or over BLE when the box isn\'t on Wi-Fi, and every image has to be signed; a new image has to pass a self-test or the box rolls back. 17 host unit test suites run under AddressSanitizer and UndefinedBehaviorSanitizer in CI, including property tests that push the RTP-MIDI journal through 30-50% packet loss. On the hardware side, an audio interface cabled to the box puts both ends of every test on the same clock, so latency and loss get measured one way with no round trip to guess at.',
     ],
   },
   {

@@ -5,9 +5,9 @@
     <title>Tyler Teuber — Resume (Embedded)</title>
     <!--
 TARGET ROLE: Embedded Software Engineer (junior/associate) — device drivers,
-MCU/realtime work, hardware bring-up. Leads with StompLink (real MCU firmware:
-STM32H750 audio + ESP32-S3 on ESP-IDF/FreeRTOS) as the hook for MCU
-screeners, then pistomp-hal for driver/API depth. Summaries kept
+MCU/realtime work, hardware bring-up. Leads with AirMidi (ESP32 firmware in C
+on ESP-IDF/FreeRTOS, custom PCB, signed OTA, host + hardware-in-the-loop
+tests) as the hook for MCU screeners, then pistomp-hal for driver/API depth. Summaries kept
 resume-length — the GitHub links carry the depth. The pedalboard is framed
 honestly as the rig I'm building for my own live performances (nearly
 complete, not yet gigged).
@@ -34,10 +34,10 @@ complete, not yet gigged).
         firmware and drivers for real hardware — GPIO, SPI, I2C, ADCs,
         addressable LEDs, displays — and realtime audio at millisecond
         latencies, where the hot path never allocates or takes a lock. Recent
-        flagships: a guitar pedal with firmware split across two
-        microcontrollers (STM32 audio + ESP32-S3 on ESP-IDF/FreeRTOS), and a
-        hardware abstraction layer for a Raspberry Pi pedalboard with a full
-        desktop simulator behind the same headers.
+        flagships: a battery-powered wireless MIDI interface on a custom PCB
+        (ESP32 firmware in C on ESP-IDF/FreeRTOS, BLE and Wi-Fi MIDI, signed
+        OTA updates), and a hardware abstraction layer for a Raspberry Pi
+        pedalboard with a full desktop simulator behind the same headers.
       </p>
     </section>
 
@@ -45,10 +45,11 @@ complete, not yet gigged).
       <h2>Skills</h2>
       <ul>
         <li>
-          <strong>Embedded &amp; drivers:</strong> GPIO, SPI, I2C, ADCs,
+          <strong>Embedded &amp; drivers:</strong> GPIO, SPI, I2C, UART, ADCs,
           quadrature decoding, debounce/edge detection, LVGL, pin-map/board
-          abstraction, shared-bus locking, USB CDC device/host; STM32
-          (libDaisy), ESP32-S3 (ESP-IDF, FreeRTOS), Raspberry Pi
+          abstraction, shared-bus locking, USB CDC/MIDI, BLE, Wi-Fi, ESP-NOW,
+          signed OTA with rollback; ESP32-C6/S3 (ESP-IDF, FreeRTOS), STM32
+          (libDaisy), Raspberry Pi; custom PCBs (KiCad)
         </li>
         <li>
           <strong>Realtime:</strong> 48 kHz interrupt-context audio on
@@ -60,7 +61,8 @@ complete, not yet gigged).
         </li>
         <li>
           <strong>C++ &amp; tooling:</strong> C++17/20, CMake, pimpl and
-          header-contract API design, Catch2, TSan/ASan, containerized arm64
+          header-contract API design, Catch2, Unity, TSan/ASan/UBSan,
+          hardware-in-the-loop tests, containerized arm64
           builds, GitHub Actions CI, Docker, Linux, systemd, Git
         </li>
         <li>
@@ -75,24 +77,23 @@ complete, not yet gigged).
 
       <article class="entry">
         <h3>
-          StompLink — two-microcontroller guitar pedal
+          AirMidi — wireless MIDI interface on custom hardware
           <span class="links"
-            ><a href="https://github.com/TTeuber/StompLink">github</a></span
+            ><a href="https://github.com/TTeuber/AirMidi">github</a></span
           >
         </h3>
         <p>
-          Stereo effects pedal (overdrive, tremolo, delay) with firmware split
-          across two MCUs so realtime and bursty work never compete: a Daisy
-          Seed (STM32H750 Cortex-M7) runs the audio at 48 kHz in interrupt
-          context, while an ESP32-S3 (ESP-IDF v5.5, FreeRTOS) acts as USB host,
-          WiFi gateway, and embedded web server, driving an SSD1306 OLED over
-          I2C. A single ASCII protocol travels over both USB CDC and WebSocket,
-          keeping six knobs, the OLED, and every connected browser in
-          bidirectional sync, with parameter ownership arbitrated so web writes
-          don't fight the hardware. The audio callback never takes a lock —
-          parameters cross contexts as single-word volatile writes, de-zippered
-          per sample — and the shared protocol header is host-testable C99/C++,
-          run in CI on every commit.
+          Battery-powered box that gives any TRS MIDI device Bluetooth and
+          Wi-Fi, on a custom PCB (XIAO ESP32-C6/S3, optocoupled MIDI in, Li-ion
+          cell + buck-boost) in a 3D-printed enclosure. Firmware is C on ESP-IDF
+          and FreeRTOS around a portable C11 core with no ESP-IDF headers, so
+          it unit-tests on the host. Bridges TRS to BLE MIDI (8.4 ms median, 0
+          lost), Network MIDI 2.0 with FEC, RTP-MIDI, USB MIDI, and ESP-NOW
+          between boxes; over MIDI-CI it discovers the attached synth's
+          controls and the on-device web UI draws them. Signed OTA updates over
+          Wi-Fi or BLE roll back if a new image fails its self-test. 17 host
+          test suites run under ASan/UBSan in CI, and hardware-in-the-loop
+          tests time every message one way on a single clock.
         </p>
       </article>
 

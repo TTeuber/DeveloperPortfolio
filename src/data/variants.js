@@ -85,7 +85,7 @@ export const variants = {
         'Musician-engineer building audio software: a synth plugin with every stage of the DSP hand-written, and the pedalboard that\'s becoming my live rig.',
     },
     projects: {
-      order: ['gesture-synth', 'pistomp-pedalboard', 'stomplink', 'pistomp-hal', 'arcade-sfx'],
+      order: ['gesture-synth', 'pistomp-pedalboard', 'stomplink', 'airmidi', 'pistomp-hal', 'arcade-sfx'],
       featured: ['gesture-synth', 'pistomp-pedalboard'],
     },
     aboutIntro:
@@ -127,8 +127,8 @@ export const variants = {
         'I build audio devices: embedded C++ drivers for the knobs, switches, LEDs, and displays they need, and realtime audio with a millisecond latency budget.',
     },
     projects: {
-      order: ['stomplink', 'pistomp-hal', 'pistomp-pedalboard', 'gesture-synth'],
-      featured: ['stomplink', 'pistomp-hal'],
+      order: ['airmidi', 'pistomp-hal', 'stomplink', 'pistomp-pedalboard', 'gesture-synth'],
+      featured: ['airmidi', 'pistomp-hal'],
     },
     aboutIntro:
       'For me, embedded is about building audio devices. I learned programming hoping to someday build the kind of music tools I was so passionate about using, and it turns out a lot of the ones I want to build are physical: things with knobs, footswitches, LEDs, and screens that make sound within a latency budget of a few milliseconds. My latest is <a href="/projects/stomplink">StompLink</a>, a guitar pedal that splits its firmware across two microcontrollers: audio on an STM32, with an ESP32-S3 handling USB, WiFi, and a web UI served from the pedal itself. Before that came a <a href="/projects/pistomp-pedalboard">Raspberry Pi pedalboard</a> I\'m building as my live rig, whose drivers I extracted into a <a href="/projects/pistomp-hal">standalone C++17 hardware abstraction layer</a> with a full macOS simulator behind the same headers. The skills carry across all of it: SPI and ADCs, driving displays, and audio code that never allocates or takes a lock on the hot path.',
