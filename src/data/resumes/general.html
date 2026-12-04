@@ -11,7 +11,8 @@ Python, AI) and lets the reader find their own hook. Leads with the identity
 story: self-taught, 4-year mentorship, teaches for a living, ships real
 projects people actually use. Volunteer work included since there's nothing
 to tailor around — it's honest, humanizing, and shows initiative.
-Projects: one flagship per domain, ranked by impressiveness.
+Projects: one flagship per domain, ranked by impressiveness. AirMidi leads
+since it spans the most (PCB, firmware, phone and desktop apps).
 -->
 <link rel="stylesheet" href="../styles/resume.css">
 </head>
@@ -31,22 +32,28 @@ Projects: one flagship per domain, ranked by impressiveness.
 
 <section class="summary">
   <h2>Summary</h2>
-  <p>Software engineer who builds across the whole stack: real-time C++ audio software, TypeScript/React web apps, Python backends, and LLM-powered applications. I got into programming through recording music, and self-taught over four years under biweekly mentorship from a senior software architect — while teaching programming to 50+ students at a coding school. What I love most is building things people actually use: a sound-effects tool my students put in their games, a slides app still in weekly use at the organization I built it for, and a guitar pedalboard that's becoming my own live rig.</p>
+  <p>Software engineer who builds across the whole stack: embedded firmware and the apps that talk to it, real-time C++ audio software, TypeScript/React web apps, Python backends, and LLM-powered applications. I got into programming through recording music, and self-taught over four years under biweekly mentorship from a senior software architect — while teaching programming to 50+ students at a coding school. What I love most is building things people actually use: a sound-effects tool my students put in their games, a slides app still in weekly use at the organization I built it for, and a guitar pedalboard that's becoming my own live rig.</p>
 </section>
 
 <section class="skills">
   <h2>Skills</h2>
   <ul>
     <li><strong>Web:</strong> TypeScript, React, Next.js, Svelte, Astro, Tailwind, Node.js, Nest.js, Prisma, REST APIs, Server-Sent Events, Cloudflare Workers</li>
+    <li><strong>Embedded:</strong> C, ESP32 (ESP-IDF, FreeRTOS), BLE, Wi-Fi, MIDI 1.0/2.0, signed OTA updates, custom PCBs (KiCad), hardware-in-the-loop testing</li>
     <li><strong>C++ / systems:</strong> C++17/20, JUCE 8, real-time DSP, lock-free/real-time-safe design, ALSA, LVGL, Raspberry Pi / embedded Linux, CMake, Catch2, TSan/ASan</li>
     <li><strong>Python:</strong> FastAPI, pandas, Selenium, pytest, desktop apps (pywebview, PyInstaller)</li>
     <li><strong>AI:</strong> Claude API, agent architectures (tool-use loops, multi-agent orchestration, hierarchical context), structured outputs; daily Claude Code power user</li>
-    <li><strong>Other:</strong> Kotlin (Jetpack Compose), Java, Docker, Git, GitHub Actions CI, Linux</li>
+    <li><strong>Other:</strong> Flutter/Dart, Kotlin (Jetpack Compose), Java, Docker, Git, GitHub Actions CI, Linux</li>
   </ul>
 </section>
 
 <section class="projects">
   <h2>Selected Projects</h2>
+
+  <article class="entry">
+    <h3>AirMidi — wireless MIDI interface, firmware, and apps <span class="links"><a href="https://github.com/TTeuber/AirMidi">github</a></span></h3>
+    <p>Battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi, on a PCB and 3D-printed enclosure I designed. ESP32 firmware in C (ESP-IDF, FreeRTOS) bridges BLE MIDI, Network MIDI 2.0, RTP-MIDI, and USB MIDI, only installs signed OTA updates and rolls back a bad one, and is tested on the host under ASan/UBSan and on the hardware with one-way latency measurements. Two Flutter apps from one codebase: an Android app that sets the box up over Bluetooth and plays it as an MPE instrument, and a macOS MIDI-only DAW for hardware synths (piano roll, step sequencer) whose tracks know each synth's controls from what it reports over MIDI-CI.</p>
+  </article>
 
   <article class="entry">
     <h3>GestureSynth — polyphonic synthesizer plugin <span class="links"><a href="https://github.com/TTeuber/GestureSynth">github</a></span></h3>

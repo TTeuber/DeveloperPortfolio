@@ -18,6 +18,10 @@ import airMidiEnclosure from '../assets/AirMidi/enclosure.jpg';
 import airMidiPcb from '../assets/AirMidi/pcb.jpg';
 import airMidiStatus from '../assets/AirMidi/webui-status.png';
 import airMidiPlay from '../assets/AirMidi/webui-play.png';
+import airMidiPhone from '../assets/AirMidi/phone-app.png';
+import airMidiArrangement from '../assets/AirMidi/desktop-arrangement.png';
+import airMidiSequencer from '../assets/AirMidi/desktop-sequencer.png';
+import airMidiDesktopPlay from '../assets/AirMidi/desktop-play.png';
 
 // Single source of truth for the projects shown on the site.
 // `languages` and `areas` drive the filter bar; `tags` are the chips displayed on each card.
@@ -41,7 +45,7 @@ export const projects = [
     title: 'GestureSynth',
     context: 'Audio DSP + Creative UI',
     description:
-      'A Juno-inspired polyphonic synthesizer plugin in C++20/JUCE with entirely hand-written DSP — PolyBLEP anti-aliased oscillators, a state-variable filter, bucket-brigade delay, and a 16-line FDN reverb. Drag any LFO or envelope onto any knob to route it, with live connector lines drawing the whole modulation graph. Real-time-safe by construction; ships as AU, VST3, AUv3, and CLAP.',
+      'A Juno-inspired polyphonic synthesizer plugin in C++20/JUCE, built with Claude Code, with all of its own DSP (no DSP libraries): PolyBLEP anti-aliased oscillators, a state-variable filter, bucket-brigade delay, and a 16-line FDN reverb. Drag any LFO or envelope onto any knob to route it, with live connector lines drawing the whole modulation graph. Nothing on the audio thread locks or allocates, and it ships as AU, VST3, AUv3, and CLAP.',
     images: ['/Images/Synth/GestureSynth.gif'], // TODO(Tyler): replace GIF with a muted looping <video> (see TODO.md)
     tags: ['C++', 'JUCE', 'DSP', 'Audio', 'UI Design'],
     languages: ['C++'],
@@ -53,7 +57,7 @@ export const projects = [
     },
     accent: 245,
     details: [
-      'A Juno-inspired polyphonic synthesizer plugin written from scratch in C++20 with JUCE 8, shipping as Standalone, AU, VST3, AUv3, and CLAP. Every stage of the DSP is hand-written: a PolyBLEP anti-aliased, 4×-oversampled DCO with a morphing sub-oscillator, a resonant state-variable filter, Juno-style chorus, a bucket-brigade-style delay, and a 16-line feedback-delay-network reverb.',
+      'A Juno-inspired polyphonic synthesizer plugin built with Claude Code in C++20 with JUCE 8, shipping as Standalone, AU, VST3, AUv3, and CLAP. Every stage of the DSP lives in the project instead of coming from a library: a PolyBLEP anti-aliased, 4×-oversampled DCO with a morphing sub-oscillator, a resonant state-variable filter, Juno-style chorus, a bucket-brigade-style delay, and a 16-line feedback-delay-network reverb.',
       'Its defining feature is a gesture-based modulation workflow: drag a source — four LFOs, four curve-shaped envelopes, or MIDI expression — onto any knob to route it, with live connector lines visualizing the entire modulation graph as the sound plays.',
       'The audio path is real-time-safe by construction: lock-free UI↔audio messaging, cached atomics, and no locks or allocations anywhere in processBlock. Catch2 tests and benchmarks, pluginval validation, and cross-platform GitHub Actions CI keep it honest.',
     ],
@@ -124,21 +128,31 @@ export const projects = [
   {
     id: 'airmidi',
     title: 'AirMidi',
-    context: 'Wireless MIDI Interface · Custom PCB',
+    context: 'Wireless MIDI Hardware · Firmware · Phone & Desktop Apps',
     description:
-      'A battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi, on a PCB and 3D-printed enclosure I designed. The ESP32 firmware is C on ESP-IDF and FreeRTOS, speaks BLE MIDI, Network MIDI 2.0, RTP-MIDI, and USB MIDI, and only accepts signed over-the-air updates, rolling back if a new image fails its self-test. Over MIDI-CI it asks the synth plugged into it for its controls, and the web UI served from the box draws them.',
-    images: [airMidiEnclosure, airMidiPcb, airMidiStatus, airMidiPlay],
-    tags: ['C', 'ESP32', 'FreeRTOS', 'MIDI', 'PCB Design'],
-    languages: ['C'],
-    areas: ['Systems', 'Audio & DSP'],
+      'A battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi, on a custom PCB in a 3D-printed enclosure, plus the Android and macOS apps that play it. I built it with Claude Code, which wrote the firmware and apps and designed the PCB, and I breadboarded and measured each circuit before ordering boards. The ESP32 firmware is C on ESP-IDF and FreeRTOS, speaks BLE MIDI, Network MIDI 2.0, RTP-MIDI, and USB MIDI, and only accepts signed over-the-air updates. The apps are one Flutter project: the phone sets the box up over Bluetooth and plays it as an MPE instrument, and the Mac app is a MIDI-only DAW for hardware synths whose tracks know each synth\'s controls from what it reported over MIDI-CI.',
+    images: [
+      airMidiEnclosure,
+      airMidiArrangement,
+      airMidiPhone,
+      airMidiPcb,
+      airMidiSequencer,
+      airMidiDesktopPlay,
+      airMidiPlay,
+      airMidiStatus,
+    ],
+    tags: ['C', 'ESP32', 'FreeRTOS', 'Flutter', 'MIDI', 'PCB Design'],
+    languages: ['C', 'Dart', 'C++'],
+    areas: ['Systems', 'Audio & DSP', 'Mobile', 'Desktop'],
     links: {
       code: 'https://github.com/TTeuber/AirMidi',
     },
     accent: 130,
     details: [
-      'A battery-powered wireless MIDI interface that gives any TRS MIDI device Bluetooth and Wi-Fi. The hardware is my own design: a custom PCB carrying a XIAO ESP32-C6 (or S3), an optocoupled MIDI input, and a Li-ion cell feeding a buck-boost regulator, inside a 3D-printed enclosure. One button switches between Play mode (Wi-Fi off), Network mode, and a Setup access point, and everything else is configured from a web UI the box serves itself.',
-      'The firmware is C on ESP-IDF and FreeRTOS, built around a portable C11 core that never includes an ESP-IDF header, so all of it can be unit tested on a laptop. Around that core it covers most of the ways MIDI travels without a cable: BLE MIDI (8.4 ms median from the air to the TRS jack, nothing lost in the hardware tests), Network MIDI 2.0 with forward error correction that macOS connects to natively, RTP-MIDI with lost packets repaired from the recovery journal, USB MIDI on the S3, a BLE central mode that connects to wireless keyboards by itself, and ESP-NOW so two boxes can act as a wireless cable. Over MIDI-CI it asks the synth on its jacks for its controls, and the web UI draws faders, pickers, and toggles for them.',
-      'Updates can come from the browser, the latest GitHub release, or over BLE when the box isn\'t on Wi-Fi, and every image has to be signed; a new image has to pass a self-test or the box rolls back. 17 host unit test suites run under AddressSanitizer and UndefinedBehaviorSanitizer in CI, including property tests that push the RTP-MIDI journal through 30-50% packet loss. On the hardware side, an audio interface cabled to the box puts both ends of every test on the same clock, so latency and loss get measured one way with no round trip to guess at.',
+      'A battery-powered wireless MIDI interface that gives any TRS MIDI device Bluetooth and Wi-Fi, along with the phone and desktop apps that set it up and play it. I built all of it with Claude Code, which wrote the firmware and apps and designed the PCB. My part on the hardware was understanding each circuit well enough to trust it: I breadboarded and measured every one before ordering assembled boards from JLCPCB. The board carries a XIAO ESP32-C6 (or S3), an optocoupled MIDI input, and a Li-ion cell feeding a buck-boost regulator, inside a 3D-printed enclosure. One button switches between Play mode (Wi-Fi off), Network mode, and a Setup access point, and the box also serves its own web UI for when there\'s no app around.',
+      'The firmware is C on ESP-IDF and FreeRTOS, built around a portable C11 core that never includes an ESP-IDF header, so all of it can be unit tested on a laptop. Around that core it covers most of the ways MIDI travels without a cable: BLE MIDI (8.4 ms median from the air to the TRS jack, nothing lost in the hardware tests), Network MIDI 2.0 with forward error correction that macOS connects to natively, RTP-MIDI with lost packets repaired from the recovery journal, USB MIDI on the S3, a BLE central mode that connects to wireless keyboards by itself, and ESP-NOW so two boxes can act as a wireless cable. Over MIDI-CI it asks the synth on its jacks for its controls, so the web UI and the apps can draw faders, pickers, and toggles for them.',
+      'The apps are one Flutter project that builds two, sharing the box pages, the Bluetooth and Wi-Fi links, and a synth page built from the synth\'s MIDI-CI control list. The Android app sets the box up over a BLE service that carries the same JSON API as the web UI, so there\'s no joining an access point to type in a Wi-Fi password, and it plays the synth as an MPE instrument: pedal-steel-style strips where each finger bends its own note, plus keys and drum pads. The macOS app is a MIDI-only DAW for hardware synths, with a piano roll, MPE takes that keep every note\'s bend, pressure, and timbre, and a step sequencer with probability, nudge, and parameter locks. Each track keeps its synth\'s control list, so lanes and locks show the synth\'s own names and units, and the synth\'s program and settings get sent before play so a song sounds the same the next day. Underneath it, a small C++ engine on libremidi reaches the computer\'s MIDI ports over Dart FFI, with a real-time thread that sends each message within a fraction of a millisecond of when it\'s due.',
+      'Updates can come from the browser, the latest GitHub release, or over BLE when the box isn\'t on Wi-Fi, and every image has to be signed; a new image has to pass a self-test or the box rolls back. 17 host unit test suites run under AddressSanitizer and UndefinedBehaviorSanitizer in CI, including property tests that push the RTP-MIDI journal through 30-50% packet loss, and the apps have their own Flutter tests for the strips, MPE packing, the router, and the DAW. On the hardware side, an audio interface cabled to the box puts both ends of every test on the same clock, so latency and loss get measured one way with no round trip to guess at.',
     ],
   },
   {
@@ -247,7 +261,7 @@ export const projects = [
     title: 'This Portfolio',
     context: "You're Looking at It",
     description:
-      'This site — designed and built from scratch with Astro, Svelte 5, and Sass. Static-first with islands of interactivity like the project filter above, and a design system borrowed from the hardware I build: signal-chain sections, silkscreen labels, and one amber LED too many.',
+      'I designed and built this site with Claude Code using Astro, Svelte 5, and Sass (no template). Static-first with islands of interactivity like the project filter above, and a design system borrowed from the hardware I build: signal-chain sections, silkscreen labels, and one amber LED too many.',
     images: [portfolioWebsite],
     tags: ['Astro', 'Svelte', 'Sass'],
     languages: ['JavaScript'],
@@ -257,7 +271,7 @@ export const projects = [
     },
     accent: 215,
     details: [
-      'This site — designed and built from scratch with Astro, Svelte 5, and Sass. Static-first, with islands of interactivity only where they earn their weight: the filterable project grid, the demo video modal.',
+      'I designed and built this site with Claude Code using Astro, Svelte 5, and Sass (no template). Static-first, with islands of interactivity only where they earn their weight: the filterable project grid, the demo video modal.',
       'The design system is borrowed from the hardware I build: signal-chain section numbering, silkscreen mono labels, brushed faceplate placeholders with corner screws, and VU-meter amber everywhere a signal flows. Images run through Astro’s asset pipeline into responsive WebP, and the whole thing ships as static HTML.',
     ],
   },

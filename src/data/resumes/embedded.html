@@ -4,13 +4,16 @@
     <meta charset="utf-8" />
     <title>Tyler Teuber — Resume (Embedded)</title>
     <!--
-TARGET ROLE: Embedded Software Engineer (junior/associate) — device drivers,
-MCU/realtime work, hardware bring-up. Leads with AirMidi (ESP32 firmware in C
-on ESP-IDF/FreeRTOS, custom PCB, signed OTA, host + hardware-in-the-loop
-tests) as the hook for MCU screeners, then pistomp-hal for driver/API depth. Summaries kept
-resume-length — the GitHub links carry the depth. The pedalboard is framed
-honestly as the rig I'm building for my own live performances (nearly
-complete, not yet gigged).
+TARGET ROLE: Junior/associate firmware, embedded software, or hardware
+test/validation roles. Honest about how the work was done: every project here
+was built with Claude Code (it wrote the code and designed the AirMidi PCB),
+and the resume says so plainly instead of implying hand-written code or EE
+depth. What's claimed as mine: deciding what to build, writing specs,
+reviewing and understanding the firmware, protocol knowledge (MIDI, BLE,
+serial buses), breadboarding and measuring circuits before fab, board testing
+with a multimeter and Analog Discovery 3, and the test setups. Leads with
+AirMidi as the hook for MCU screeners. Strongest on firmware and protocols,
+newer on circuit design; don't add PCB/EE claims beyond what's written here.
 -->
     <link rel="stylesheet" href="../styles/resume.css" />
   </head>
@@ -30,14 +33,14 @@ complete, not yet gigged).
     <section class="summary">
       <h2>Summary</h2>
       <p>
-        Embedded software engineer building audio devices in C and C++. I write
-        firmware and drivers for real hardware — GPIO, SPI, I2C, ADCs,
-        addressable LEDs, displays — and realtime audio at millisecond
-        latencies, where the hot path never allocates or takes a lock. Recent
-        flagships: a battery-powered wireless MIDI interface on a custom PCB
-        (ESP32 firmware in C on ESP-IDF/FreeRTOS, BLE and Wi-Fi MIDI, signed
-        OTA updates), and a hardware abstraction layer for a Raspberry Pi
-        pedalboard with a full desktop simulator behind the same headers.
+        Early-career embedded developer building audio and MIDI devices, and I
+        work AI-first. I learned to code by hand starting in 2022, and now
+        Claude Code writes most of my code while I decide what to build, write
+        the specs, review what it produces, and test everything on real
+        hardware. I'm strongest on firmware and protocols (MIDI, BLE, SPI, I2C,
+        UART), and newer to circuit design, which I learn by breadboarding and
+        measuring each circuit before it goes on a board. Looking for a junior
+        firmware, embedded software, or test role.
       </p>
     </section>
 
@@ -45,29 +48,31 @@ complete, not yet gigged).
       <h2>Skills</h2>
       <ul>
         <li>
-          <strong>Embedded &amp; drivers:</strong> GPIO, SPI, I2C, UART, ADCs,
-          quadrature decoding, debounce/edge detection, LVGL, pin-map/board
-          abstraction, shared-bus locking, USB CDC/MIDI, BLE, Wi-Fi, ESP-NOW,
-          signed OTA with rollback; ESP32-C6/S3 (ESP-IDF, FreeRTOS), STM32
-          (libDaisy), Raspberry Pi; custom PCBs (KiCad)
+          <strong>Embedded:</strong> ESP32-C6/S3 (ESP-IDF, FreeRTOS), STM32
+          (libDaisy), Raspberry Pi; GPIO, interrupts, SPI, I2C, UART, ADCs,
+          debouncing and encoders, displays (LVGL), addressable LEDs; BLE GATT,
+          Wi-Fi, USB MIDI, OTA updates with rollback
         </li>
         <li>
-          <strong>Realtime:</strong> 48 kHz interrupt-context audio on
-          Cortex-M7, ALSA duplex audio (SCHED_FIFO, mlockall, xrun recovery,
-          64-frame/~1.3 ms periods), lock-free design (atomics, epoch-based RCU,
-          single-word volatile handoff, per-sample parameter smoothing, no
-          allocations on hot paths), CoreAudio/miniaudio, JUCE 8, hand-written
-          DSP
+          <strong>MIDI &amp; audio:</strong> MIDI 1.0 (TRS Type A and B),
+          BLE MIDI, RTP-MIDI, MIDI 2.0 and MIDI-CI, MPE; realtime audio rules
+          (no locks or allocations on the audio thread, lock-free handoff),
+          JUCE, ALSA
         </li>
         <li>
-          <strong>C++ &amp; tooling:</strong> C++17/20, CMake, pimpl and
-          header-contract API design, Catch2, Unity, TSan/ASan/UBSan,
-          hardware-in-the-loop tests, containerized arm64
-          builds, GitHub Actions CI, Docker, Linux, systemd, Git
+          <strong>Testing &amp; bench:</strong> host unit tests (Unity,
+          Catch2), sanitizers (ASan/UBSan/TSan), hardware-in-the-loop tests,
+          GitHub Actions CI; breadboard prototyping, multimeter, Analog
+          Discovery 3 (scope, logic analyzer)
         </li>
         <li>
-          <strong>Other languages:</strong> TypeScript/React/Svelte, Python
-          (FastAPI, pandas), Kotlin, Java
+          <strong>AI-assisted development:</strong> Claude Code as my primary
+          tool since early 2025: specs and planning, code review, keeping
+          agents honest with tests and real measurements
+        </li>
+        <li>
+          <strong>Languages &amp; tools:</strong> C, C++, Python, Dart/Flutter,
+          TypeScript, CMake, Linux, Docker, Git
         </li>
       </ul>
     </section>
@@ -77,23 +82,23 @@ complete, not yet gigged).
 
       <article class="entry">
         <h3>
-          AirMidi — wireless MIDI interface on custom hardware
+          AirMidi — wireless MIDI interface on a custom PCB
           <span class="links"
             ><a href="https://github.com/TTeuber/AirMidi">github</a></span
           >
         </h3>
         <p>
-          Battery-powered box that gives any TRS MIDI device Bluetooth and
-          Wi-Fi, on a custom PCB (XIAO ESP32-C6/S3, optocoupled MIDI in, Li-ion
-          cell + buck-boost) in a 3D-printed enclosure. Firmware is C on ESP-IDF
-          and FreeRTOS around a portable C11 core with no ESP-IDF headers, so
-          it unit-tests on the host. Bridges TRS to BLE MIDI (8.4 ms median, 0
-          lost), Network MIDI 2.0 with FEC, RTP-MIDI, USB MIDI, and ESP-NOW
-          between boxes; over MIDI-CI it discovers the attached synth's
-          controls and the on-device web UI draws them. Signed OTA updates over
-          Wi-Fi or BLE roll back if a new image fails its self-test. 17 host
-          test suites run under ASan/UBSan in CI, and hardware-in-the-loop
-          tests time every message one way on a single clock.
+          Battery-powered box that gives any TRS MIDI device (Type A or B from
+          the same jacks) Bluetooth and Wi-Fi MIDI. Claude Code wrote the ESP32
+          firmware (C on ESP-IDF and FreeRTOS) and companion Android and macOS
+          apps, and designed the PCB. I decided what the box should do,
+          reviewed the firmware, and breadboarded and measured each circuit
+          (power and battery, optocoupled MIDI input, input protection)
+          before ordering assembled boards from JLCPCB. The boards work: BLE
+          MIDI at 8.4 ms median latency with no lost messages, plus Network
+          MIDI 2.0, RTP-MIDI, USB MIDI, and signed OTA updates that roll back
+          if a new image fails its self-test. Host unit tests run in CI, and
+          hardware-in-the-loop tests time every message on real boards.
         </p>
       </article>
 
@@ -105,16 +110,12 @@ complete, not yet gigged).
           >
         </h3>
         <p>
-          C++17 HAL for the pi-Stomp v3 pedal platform, consumed as a static
-          library via CMake FetchContent. Hand-written drivers for the whole
-          control surface — quadrature encoders (GPIO/libgpiod), footswitches
-          via an MCP3008 SPI ADC, WS2812 LEDs, an ILI9341 TFT on LVGL v9 — plus
-          a realtime duplex ALSA path (64-frame periods ≈1.3 ms, SCHED_FIFO,
-          xrun recovery). The <code>Board</code> class owns the shared SPI bus
-          mutex so consumers can't corrupt the bus, and a full macOS simulator
-          backs the same headers, so apps compile unchanged for hardware or
-          desktop — enforced by two-backend CI. Quadrature/debounce logic is
-          header-only and Catch2-tested.
+          C++17 hardware layer for the pi-Stomp v3 pedal platform, built with
+          Claude Code. It drives the whole control surface (rotary encoders,
+          footswitches read through an SPI ADC, WS2812 LEDs, and an SPI display)
+          plus a low-latency ALSA audio path. A macOS simulator sits behind the
+          same headers, so apps build and run unchanged on my laptop or the Pi,
+          and CI builds both.
         </p>
       </article>
 
@@ -128,14 +129,12 @@ complete, not yet gigged).
           >
         </h3>
         <p>
-          C++17 pedalboard I'm building as my own live performance rig —
-          engineered to real-world reliability requirements, not as a demo. One
-          binary drives 30+ effects, a Neural Amp Modeler block running amp
-          captures in realtime, the on-device screen/encoders/footswitches
-          through the HAL above, and a Svelte web control surface synced over
-          Server-Sent Events. Chain edits are lock-free via epoch-based RCU, so
-          effects reorder mid-performance without a click — verified by a
-          TSan/ASan-swept stress test.
+          C++17 pedalboard I'm building with Claude Code for my own live
+          performances (nearly done, not gigged yet). One program runs 30+
+          effects, Neural Amp Modeler amp captures, the screen, encoders, and
+          footswitches through the HAL above, and a Svelte web control surface.
+          Effects can be reordered mid-song without a click, which a stress
+          test checks under sanitizers.
         </p>
       </article>
 
@@ -147,14 +146,11 @@ complete, not yet gigged).
           >
         </h3>
         <p>
-          Juno-inspired subtractive synth built from scratch in C++20/JUCE 8,
-          shipping as Standalone, AU, VST3, AUv3, and CLAP. All DSP
-          hand-written: PolyBLEP anti-aliased 4×-oversampled oscillators,
-          resonant state-variable filter, chorus, bucket-brigade-style delay,
-          16-line feedback-delay-network reverb. Real-time-safe throughout:
-          lock-free UI↔audio messaging, cached atomics, no locks or allocations
-          in <code>processBlock</code>. Catch2 tests/benchmarks, pluginval
-          validation, cross-platform CI.
+          Juno-inspired synth plugin in C++20/JUCE 8 (Standalone, AU, VST3,
+          AUv3, CLAP), built with Claude Code. Anti-aliased oscillators, a
+          resonant filter, chorus, delay, and reverb, with no locks or
+          allocations on the audio thread. Tested with Catch2 and pluginval in
+          cross-platform CI.
         </p>
       </article>
     </section>
@@ -170,7 +166,7 @@ complete, not yet gigged).
         <ul>
           <li>
             Teach Python, JavaScript/TypeScript, C++, and Java to students of
-            all levels — 50+ students since the branch opened
+            all levels, 50+ students since the branch opened
           </li>
           <li>
             Designed the curriculum for and led a student team contributing to a
@@ -230,7 +226,7 @@ complete, not yet gigged).
         </h3>
         <p class="edu-detail">
           Audio minor: digital audio fundamentals, Pro Tools, analog signal
-          chains — the domain grounding behind the audio work
+          chains
         </p>
       </article>
 

@@ -19,15 +19,18 @@ export const variants = {
     resumePath: '/resume',
     title: 'Tyler Teuber | Software Engineer',
     description:
-      'Software engineer building across the whole signal chain: real-time C++ audio DSP, full-stack web apps, and AI-powered tools.',
+      'Software engineer building across the whole signal chain: embedded firmware and the apps that talk to it, real-time C++ audio DSP, full-stack web apps, and AI-powered tools.',
     hero: {
       status: 'OPEN TO SOFTWARE ROLES',
       tagline:
         'Software engineer working the whole signal chain: from hand-written C++ DSP on the audio thread to the web apps that control it.',
     },
-    projects: {},
+    projects: {
+      order: ['airmidi', 'gesture-synth', 'pistomp-pedalboard'],
+      featured: ['airmidi', 'gesture-synth'],
+    },
     aboutIntro:
-      "My love of technology started with Logic Pro when I was 16. I've always been creative, but recording and mixing my own music is where I discovered I also loved engineering, and I learned programming largely hoping to someday build the kind of music software I was so passionate about using. Now I build a bit of everything: a synthesizer plugin where I wrote all the DSP myself, a Raspberry Pi pedalboard I'm building as my live rig, and the TypeScript web apps, Python tools, and AI agents that make things like that usable by actual people.",
+      "My love of technology started with Logic Pro when I was 16. I've always been creative, but recording and mixing my own music is where I discovered I also loved engineering, and I learned programming largely hoping to someday build the kind of music software I was so passionate about using. Now I build a bit of everything: a <a href=\"/projects/airmidi\">wireless MIDI box</a> where I designed the circuit board, wrote the firmware, and built the phone and desktop apps that play it, a synthesizer plugin where I wrote all the DSP myself, a Raspberry Pi pedalboard I'm building as my live rig, and the TypeScript web apps, Python tools, and AI agents that make things like that usable by actual people.",
   },
 
   web: {
@@ -120,18 +123,18 @@ export const variants = {
     resumePath: '/resume/embedded',
     title: 'Tyler Teuber | Embedded Software Engineer',
     description:
-      'Embedded software engineer building audio devices: microcontroller firmware on STM32 and ESP32, hand-written C++ drivers (GPIO, SPI, ADCs, displays), and realtime audio at millisecond latencies.',
+      'Embedded developer building audio and MIDI devices with Claude Code: firmware on ESP32 and STM32, hardware tested on the bench, and realtime audio at millisecond latencies.',
     hero: {
       status: 'OPEN TO EMBEDDED ROLES',
       tagline:
-        'I build audio devices: embedded C++ drivers for the knobs, switches, LEDs, and displays they need, and realtime audio with a millisecond latency budget.',
+        'I build audio and MIDI devices with Claude Code, and I make sure they actually work on real hardware.',
     },
     projects: {
       order: ['airmidi', 'pistomp-hal', 'stomplink', 'pistomp-pedalboard', 'gesture-synth'],
       featured: ['airmidi', 'pistomp-hal'],
     },
     aboutIntro:
-      'For me, embedded is about building audio devices. I learned programming hoping to someday build the kind of music tools I was so passionate about using, and it turns out a lot of the ones I want to build are physical: things with knobs, footswitches, LEDs, and screens that have to respond within a few milliseconds. My latest is <a href="/projects/airmidi">AirMidi</a>, a battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi, on a PCB and enclosure I designed, with ESP32 firmware in C that only accepts signed updates and rolls itself back if one fails. Before that came <a href="/projects/stomplink">StompLink</a>, a guitar pedal that splits its firmware across two microcontrollers (audio on an STM32, with an ESP32-S3 handling USB, WiFi, and a web UI), and a <a href="/projects/pistomp-pedalboard">Raspberry Pi pedalboard</a> I\'m building as my live rig, whose drivers I extracted into a <a href="/projects/pistomp-hal">standalone C++17 hardware abstraction layer</a> with a full macOS simulator behind the same headers. The skills carry across all of it: talking to real hardware over SPI, UART, and BLE, testing on the host before anything gets flashed, and audio code that never allocates or takes a lock on the hot path.',
+      'For me, embedded is about building audio devices. I learned programming hoping to someday build the kind of music tools I was so passionate about using, and it turns out a lot of the ones I want to build are physical: things with knobs, footswitches, LEDs, and screens that have to respond within a few milliseconds. I\'ll be honest about how I build them: Claude Code writes the code, and on my latest project it designed the circuit board too. My job is deciding what to build, reviewing what it writes until I understand it, and proving it works on real hardware with tests, a multimeter, and an Analog Discovery 3. That latest project is <a href="/projects/airmidi">AirMidi</a>, a battery-powered box that gives any wired MIDI device Bluetooth and Wi-Fi. I breadboarded and measured every circuit before ordering boards, and the ESP32 firmware only accepts signed updates and rolls itself back if one fails. It also has a phone app that sets it up over Bluetooth and a Mac app that sequences hardware synths through it. Before that came <a href="/projects/stomplink">StompLink</a>, a guitar pedal that splits its firmware across two microcontrollers (audio on an STM32, with an ESP32-S3 handling USB, WiFi, and a web UI), and a <a href="/projects/pistomp-pedalboard">Raspberry Pi pedalboard</a> I\'m building as my live rig, whose drivers became a <a href="/projects/pistomp-hal">standalone C++17 hardware abstraction layer</a> with a full macOS simulator behind the same headers. I\'m strongest on the firmware and protocol side (MIDI, BLE, SPI, UART), and I\'m learning the electrical side one circuit at a time.',
     skillGroupOrder: ['Audio & Native', 'Languages', 'Tools & AI', 'Backend', 'Frontend'],
   },
 
